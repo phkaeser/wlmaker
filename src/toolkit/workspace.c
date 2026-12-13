@@ -877,6 +877,8 @@ void _wlmtk_workspace_window_element_pointer_grab_cancel(
     wlmtk_workspace_t *workspace_ptr = BS_CONTAINER_OF(
         element_ptr, wlmtk_workspace_t, window_container.super_element);
     wlmtk_fsm_event(&workspace_ptr->fsm, PFSME_RESET, NULL);
+    workspace_ptr->orig_window_super_element_vmt.pointer_grab_cancel(
+        element_ptr);
 }
 
 /* ------------------------------------------------------------------------- */
