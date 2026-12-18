@@ -20,6 +20,8 @@
 #ifndef __WLMAKER_VERSION_H__
 #define __WLMAKER_VERSION_H__
 
+#include <stdbool.h>
+
 #ifdef __cplusplus
 extern "C" {
 #endif  // __cplusplus
@@ -29,6 +31,13 @@ extern const char *wlm_util_version;
 
 /** Full version string: May include git tag and version. */
 extern const char *wlm_util_version_full;
+
+/**
+ * Compares the build-time with execution-time wlroots library version.
+ *
+ * @return true if the versions match.
+ */
+bool wlm_util_check_wlroots_version(void);
 
 #ifdef __cplusplus
 }  // extern "C"

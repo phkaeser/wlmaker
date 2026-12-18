@@ -20,6 +20,11 @@
 
 #include "version.h"
 
+#include <libbase/libbase.h>
+#define WLR_USE_UNSTABLE
+#include <wlr/version.h>
+#undef WLR_USE_UNSTABLE
+
 /* == Data ================================================================= */
 
 #if !defined(WLMAKER_VERSION_MAJOR) || !defined(WLMAKER_VERSION_MINOR)
@@ -40,5 +45,25 @@ const char *wlm_util_version =
 #else
 const char *wlm_util_version_full = WLMAKER_VERSION_FULL;
 #endif  //  !defined(WLMAKER_VERSION_FULL)
+
+/* == Exported methods ===================================================== */
+
+/* ------------------------------------------------------------------------- */
+bool wlm_util_check_wlroots_version(void)
+{
+    if (WLR_VERSION_MAJOR == wlr_version_get_major() &&
+        WLR_VERSION_MINOR == wlr_version_get_minor() &&
+        WLR_VERSION_MICRO == wlr_version_get_micro()) {
+        bs_log(BS_INFO, "wlroots version: %d.%d.%d", wlr_version_get_major(),
+               wlr_version_get_minor(), wlr_version_get_micro());
+        return true;
+    }
+
+    bs_log(BS_ERROR, "wlroots version skew: Compiled with %d.%d.%d, executing "
+           "with %d.%d.%d", WLR_VERSION_MAJOR, WLR_VERSION_MINOR,
+           WLR_VERSION_MICRO, wlr_version_get_major(), wlr_version_get_minor(),
+           wlr_version_get_micro());
+    return false;
+}
 
 /* == End of version.c ===================================================== */
