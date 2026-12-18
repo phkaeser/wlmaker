@@ -43,7 +43,6 @@
 #include "workspace.h"
 
 struct wl_list;
-struct wlr_keyboard_key_event;
 
 /* == Declarations ========================================================= */
 
