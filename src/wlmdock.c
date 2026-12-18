@@ -209,6 +209,7 @@ int main(int argc, const char **argv)
             return EXIT_FAILURE;
         }
     }
+    if (!wlm_util_check_wlroots_version()) return EXIT_FAILURE;
 
     if (!wlm_util_wlr_log_init(WLR_DEBUG)) return EXIT_FAILURE;
 

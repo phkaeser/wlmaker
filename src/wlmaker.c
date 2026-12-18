@@ -191,6 +191,7 @@ int main(__UNUSED__ int argc, __UNUSED__ const char **argv)
     bs_log(BS_INFO, "Starting wlmaker %s (%s)",
            wlm_util_version,
            wlm_util_version_full);
+    if (!wlm_util_check_wlroots_version()) return EXIT_FAILURE;
 
     wlm_util_files_t *files_ptr = wlm_util_files_create("wlmaker");
     if (NULL == files_ptr) {
