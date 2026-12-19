@@ -16,8 +16,13 @@ cmake_minimum_required(VERSION 3.13)
 
 pkg_check_modules(WAYLAND_SERVER REQUIRED IMPORTED_TARGET wayland-server>=1.22.0)
 
-# We build for wlroots 0.20 and up.
-set(WLROOTS_SUPPORTED_VERSIONS "0.21" "0.20")
+# We build for wlroots 0.20 (and add further supported versions).
+# (0.21 is still in development & may introduce API changes - eg. #581)
+# Overrule: cmake -B build ... -DWLROOTS_SUPPORTED_VERSIONS="0.21;0.20"
+set(WLROOTS_SUPPORTED_VERSIONS CACHE STRING "Supported versions of wlroots")
+if(NOT DEFINED WLROOTS_SUPPORTED_VERSIONS OR "${WLROOTS_SUPPORTED_VERSIONS}" STREQUAL "")
+  set(WLROOTS_SUPPORTED_VERSIONS "0.20")
+endif()
 foreach(version IN LISTS WLROOTS_SUPPORTED_VERSIONS)
   pkg_check_modules(WLROOTS IMPORTED_TARGET wlroots-${version})
   if(WLROOTS_FOUND)
