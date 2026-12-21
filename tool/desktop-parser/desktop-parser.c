@@ -379,8 +379,6 @@ int _desktop_parser_handler(
     const struct desktop_parser *parser = arg->parser;
     struct desktop_entry *entry_ptr = arg->entry_ptr;
 
-    bs_log(BS_ERROR, "FIXME: %s = %s", name_ptr, value_ptr);
-
     // Skip groups other than the main entry. Remove type?
     if (0 != strcmp(section_ptr, desktop_entry_group_name)) return 1;
 
