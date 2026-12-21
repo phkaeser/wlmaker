@@ -74,6 +74,8 @@ struct _desktop_parser_handler_arg {
     const struct desktop_parser *parser;
     /** The entry to parse into. */
     struct desktop_entry      *entry_ptr;
+    /** The file name. */
+    const char                *fname_ptr;
 };
 
 static int _desktop_parser_handler(
@@ -323,7 +325,7 @@ int desktop_parser_file_to_entry(
     struct desktop_entry *entry_ptr)
 {
     struct _desktop_parser_handler_arg arg = {
-        .parser = parser, .entry_ptr = entry_ptr
+        .parser = parser, .entry_ptr = entry_ptr, .fname_ptr = fname_ptr
     };
     return ini_parse(fname_ptr, _desktop_parser_handler, &arg);
 }
@@ -335,7 +337,7 @@ int desktop_parser_string_to_entry(
     struct desktop_entry *entry_ptr)
 {
     struct _desktop_parser_handler_arg arg = {
-        .parser = parser, .entry_ptr = entry_ptr
+        .parser = parser, .entry_ptr = entry_ptr, .fname_ptr = string_ptr
     };
     return ini_parse_string(string_ptr, _desktop_parser_handler, &arg);
 }
@@ -382,7 +384,11 @@ int _desktop_parser_handler(
 
     // Verify that the key is valid, with optional locale index.
     regmatch_t m[3];
-    if (0 != regexec(&parser->key_regex, name_ptr, 3, &m[0], 0)) return 0;
+    if (0 != regexec(&parser->key_regex, name_ptr, 3, &m[0], 0)) {
+        bs_log(BS_WARNING, "Ignoring invalid key \"%s\" in %s",
+               name_ptr, arg->fname_ptr);
+        return 1;
+    }
 
     // If there is a LOCALE key, attempt to match it with the configured locale
     // and priority. 0 indicates no LOCALE key, higher value is better match.
@@ -638,7 +644,11 @@ bool _desktop_parser_translate_exec(
             if (*s == '"') {
                 quoted_arg = true;
             } else if (*s == '%') {
-                if (!strchr("fFuUdDnNickvm", *(s + 1))) return false;
+                if (*(s+1) == '%') {
+                    *d++ = *s;
+                } else {
+                    if (!strchr("fFuUdDnNickvm", *(s + 1))) return false;
+                }
                 ++s;  // For now: Skip all (valid) field codes.
             } else {
                 *d++ = *s;
@@ -835,7 +845,8 @@ void _desktop_parser_test_locale_string(bs_test_t *test_ptr)
     struct desktop_entry e = {};
     struct _desktop_parser_handler_arg ha = {
         .parser = desktop_parser_create("en_US.UTF-8@euro"),
-        .entry_ptr = &e
+        .entry_ptr = &e,
+        .fname_ptr = "test"
     };
     BS_TEST_VERIFY_NEQ_OR_RETURN(test_ptr, NULL, ha.parser);
 
@@ -877,6 +888,9 @@ void _desktop_parser_test_locale_string(bs_test_t *test_ptr)
     BS_TEST_VERIFY_EQ(test_ptr, 0, h(&ha, gn, "Name[en_US]", "n3"));
     BS_TEST_VERIFY_STREQ(test_ptr, "n4", e.name_ptr);
 
+    // Skip non-valid country code, eg. found in KDE.
+    BS_TEST_VERIFY_EQ(test_ptr, 1, h(&ha, gn, "Name[x-test]", "xxAxx"));
+
     desktop_parser_destroy((struct desktop_parser*)ha.parser);
     desktop_parser_entry_release(&e);
 }
@@ -893,9 +907,9 @@ void _desktop_parser_test_translate(bs_test_t *test_ptr)
     BS_TEST_VERIFY_EQ(test_ptr, 0, desktop_parser_string_to_entry(p, i, &e));
     BS_TEST_VERIFY_STREQ(test_ptr, "A B\nC\tD\rE\\FG", e.name_ptr);
 
-    i = "[Desktop Entry]\nExec=a %f %U \"a \\` \\\" \\$ \\\\ \"";
+    i = "[Desktop Entry]\nExec=a %f %U %% \"a \\` \\\" \\$ \\\\ \"";
     BS_TEST_VERIFY_EQ(test_ptr, 0, desktop_parser_string_to_entry(p, i, &e));
-    BS_TEST_VERIFY_STREQ(test_ptr, "a   a ` \" $ \\ ", e.exec_ptr);
+    BS_TEST_VERIFY_STREQ(test_ptr, "a   % a ` \" $ \\ ", e.exec_ptr);
 
     i = "[Desktop Entry]\nTerminal=true";
     BS_TEST_VERIFY_EQ(test_ptr, 0, desktop_parser_string_to_entry(p, i, &e));
