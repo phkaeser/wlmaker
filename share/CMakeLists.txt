@@ -19,8 +19,8 @@ embedbinary_add_library(
   "theme"
   "${CMAKE_CURRENT_SOURCE_DIR}/Themes/Default.plist")
 configure_file(
-  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.desktop.in"
   "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.desktop"
+  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.desktop.in"
   @ONLY)
 embedbinary_add_library(
   embedded_wlmaker_svg
@@ -28,79 +28,79 @@ embedbinary_add_library(
   "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.svg")
 
 configure_file(
-  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmbattery.desktop.in"
   "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmbattery.desktop"
+  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmbattery.desktop.in"
   @ONLY)
 configure_file(
-  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmclock.desktop.in"
   "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmclock.desktop"
+  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmclock.desktop.in"
   @ONLY)
 configure_file(
-  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmcpugraph.desktop.in"
   "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmcpugraph.desktop"
+  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmcpugraph.desktop.in"
   @ONLY)
 configure_file(
-  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmeyes.desktop.in"
   "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmeyes.desktop"
+  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmeyes.desktop.in"
   @ONLY)
 configure_file(
-  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmmemgraph.desktop.in"
   "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmmemgraph.desktop"
+  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmmemgraph.desktop.in"
   @ONLY)
 configure_file(
-  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmnetgraph.desktop.in"
   "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmnetgraph.desktop"
+  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmnetgraph.desktop.in"
   @ONLY)
 configure_file(
-  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmaclock.desktop.in"
   "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmaclock.desktop"
+  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmaclock.desktop.in"
   @ONLY)
 configure_file(
-  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmbubble.desktop.in"
   "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmbubble.desktop"
+  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmbubble.desktop.in"
   @ONLY)
 configure_file(
-  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmchess.desktop.in"
   "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmchess.desktop"
+  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmchess.desktop.in"
   @ONLY)
 configure_file(
-  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmcube.desktop.in"
   "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmcube.desktop"
+  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmcube.desktop.in"
   @ONLY)
 configure_file(
-  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmhdplop.desktop.in"
   "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmhdplop.desktop"
+  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmhdplop.desktop.in"
   @ONLY)
 configure_file(
-  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmnetmon.desktop.in"
   "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmnetmon.desktop"
+  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmnetmon.desktop.in"
   @ONLY)
 configure_file(
-  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmtimemon.desktop.in"
   "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmtimemon.desktop"
+  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmtimemon.desktop.in"
   @ONLY)
 configure_file(
-  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmweather.desktop.in"
   "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmweather.desktop"
+  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmweather.desktop.in"
   @ONLY)
 configure_file(
-  "${CMAKE_CURRENT_SOURCE_DIR}/wlmdock.desktop.in"
   "${CMAKE_CURRENT_BINARY_DIR}/wlmdock.desktop"
+  "${CMAKE_CURRENT_SOURCE_DIR}/wlmdock.desktop.in"
   @ONLY)
 
 install(FILES
   "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.desktop"
-  "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmbattery.desktop"
-  "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmclock.desktop"
-  "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmcpugraph.desktop"
-  "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmeyes.desktop"
-  "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmmemgraph.desktop"
-  "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmnetgraph.desktop"
   "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmaclock.desktop"
+  "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmbattery.desktop"
   "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmbubble.desktop"
   "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmchess.desktop"
+  "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmclock.desktop"
+  "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmcpugraph.desktop"
   "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmcube.desktop"
+  "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmeyes.desktop"
   "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmhdplop.desktop"
+  "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmmemgraph.desktop"
+  "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmnetgraph.desktop"
   "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmnetmon.desktop"
   "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmtimemon.desktop"
   "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmweather.desktop"
