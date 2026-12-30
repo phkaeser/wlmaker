@@ -116,6 +116,13 @@ install(
 find_program(DESKTOP_FILE_VALIDATOR NAMES desktop-file-validate OPTIONAL)
 if(DESKTOP_FILE_VALIDATOR)
   add_test(
+    NAME wlmaclock_desktop_test
+    COMMAND "${DESKTOP_FILE_VALIDATOR}" "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmaclock.desktop")
+  # We also want to report errors that are not "fatal" yet.
+  set_property(
+    TEST wlmaclock_desktop_test
+    PROPERTY FAIL_REGULAR_EXPRESSION " error: ")
+  add_test(
     NAME wlmaker_desktop_test
     COMMAND "${DESKTOP_FILE_VALIDATOR}" "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.desktop")
   # We also want to report errors that are not "fatal" yet.
@@ -128,55 +135,6 @@ if(DESKTOP_FILE_VALIDATOR)
   # We also want to report errors that are not "fatal" yet.
   set_property(
     TEST wlmbattery_desktop_test
-    PROPERTY FAIL_REGULAR_EXPRESSION " error: ")
-  add_test(
-    NAME wlmclock_desktop_test
-    COMMAND "${DESKTOP_FILE_VALIDATOR}" "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmclock.desktop")
-  # We also want to report errors that are not "fatal" yet.
-  set_property(
-    TEST wlmclock_desktop_test
-    PROPERTY FAIL_REGULAR_EXPRESSION " error: ")
-  add_test(
-    NAME wlmdock_desktop_test
-    COMMAND "${DESKTOP_FILE_VALIDATOR}" "${CMAKE_CURRENT_BINARY_DIR}/wlmdock.desktop")
-  # We also want to report errors that are not "fatal" yet.
-  set_property(
-    TEST wlmdock_desktop_test
-    PROPERTY FAIL_REGULAR_EXPRESSION " error: ")
-  add_test(
-    NAME wlmcpugraph_desktop_test
-    COMMAND "${DESKTOP_FILE_VALIDATOR}" "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmcpugraph.desktop")
-  # We also want to report errors that are not "fatal" yet.
-  set_property(
-    TEST wlmcpugraph_desktop_test
-    PROPERTY FAIL_REGULAR_EXPRESSION " error: ")
-  add_test(
-    NAME wlmnetgraph_desktop_test
-    COMMAND "${DESKTOP_FILE_VALIDATOR}" "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmnetgraph.desktop")
-  # We also want to report errors that are not "fatal" yet.
-  set_property(
-    TEST wlmnetgraph_desktop_test
-    PROPERTY FAIL_REGULAR_EXPRESSION " error: ")
-  add_test(
-    NAME wlmmemgraph_desktop_test
-    COMMAND "${DESKTOP_FILE_VALIDATOR}" "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmmemgraph.desktop")
-  # We also want to report errors that are not "fatal" yet.
-  set_property(
-    TEST wlmmemgraph_desktop_test
-    PROPERTY FAIL_REGULAR_EXPRESSION " error: ")
-  add_test(
-    NAME wlmeyes_desktop_test
-    COMMAND "${DESKTOP_FILE_VALIDATOR}" "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmeyes.desktop")
-  # We also want to report errors that are not "fatal" yet.
-  set_property(
-    TEST wlmeyes_desktop_test
-    PROPERTY FAIL_REGULAR_EXPRESSION " error: ")
-  add_test(
-    NAME wlmaclock_desktop_test
-    COMMAND "${DESKTOP_FILE_VALIDATOR}" "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmaclock.desktop")
-  # We also want to report errors that are not "fatal" yet.
-  set_property(
-    TEST wlmaclock_desktop_test
     PROPERTY FAIL_REGULAR_EXPRESSION " error: ")
   add_test(
     NAME wlmbubble_desktop_test
@@ -193,6 +151,20 @@ if(DESKTOP_FILE_VALIDATOR)
     TEST wlmchess_desktop_test
     PROPERTY FAIL_REGULAR_EXPRESSION " error: ")
   add_test(
+    NAME wlmclock_desktop_test
+    COMMAND "${DESKTOP_FILE_VALIDATOR}" "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmclock.desktop")
+  # We also want to report errors that are not "fatal" yet.
+  set_property(
+    TEST wlmclock_desktop_test
+    PROPERTY FAIL_REGULAR_EXPRESSION " error: ")
+  add_test(
+    NAME wlmcpugraph_desktop_test
+    COMMAND "${DESKTOP_FILE_VALIDATOR}" "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmcpugraph.desktop")
+  # We also want to report errors that are not "fatal" yet.
+  set_property(
+    TEST wlmcpugraph_desktop_test
+    PROPERTY FAIL_REGULAR_EXPRESSION " error: ")
+  add_test(
     NAME wlmcube_desktop_test
     COMMAND "${DESKTOP_FILE_VALIDATOR}" "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmcube.desktop")
   # We also want to report errors that are not "fatal" yet.
@@ -200,11 +172,39 @@ if(DESKTOP_FILE_VALIDATOR)
     TEST wlmcube_desktop_test
     PROPERTY FAIL_REGULAR_EXPRESSION " error: ")
   add_test(
+    NAME wlmdock_desktop_test
+    COMMAND "${DESKTOP_FILE_VALIDATOR}" "${CMAKE_CURRENT_BINARY_DIR}/wlmdock.desktop")
+  # We also want to report errors that are not "fatal" yet.
+  set_property(
+    TEST wlmdock_desktop_test
+    PROPERTY FAIL_REGULAR_EXPRESSION " error: ")
+  add_test(
+    NAME wlmeyes_desktop_test
+    COMMAND "${DESKTOP_FILE_VALIDATOR}" "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmeyes.desktop")
+  # We also want to report errors that are not "fatal" yet.
+  set_property(
+    TEST wlmeyes_desktop_test
+    PROPERTY FAIL_REGULAR_EXPRESSION " error: ")
+  add_test(
     NAME wlmhdplop_desktop_test
     COMMAND "${DESKTOP_FILE_VALIDATOR}" "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmhdplop.desktop")
   # We also want to report errors that are not "fatal" yet.
   set_property(
     TEST wlmhdplop_desktop_test
+    PROPERTY FAIL_REGULAR_EXPRESSION " error: ")
+  add_test(
+    NAME wlmmemgraph_desktop_test
+    COMMAND "${DESKTOP_FILE_VALIDATOR}" "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmmemgraph.desktop")
+  # We also want to report errors that are not "fatal" yet.
+  set_property(
+    TEST wlmmemgraph_desktop_test
+    PROPERTY FAIL_REGULAR_EXPRESSION " error: ")
+  add_test(
+    NAME wlmnetgraph_desktop_test
+    COMMAND "${DESKTOP_FILE_VALIDATOR}" "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmnetgraph.desktop")
+  # We also want to report errors that are not "fatal" yet.
+  set_property(
+    TEST wlmnetgraph_desktop_test
     PROPERTY FAIL_REGULAR_EXPRESSION " error: ")
   add_test(
     NAME wlmnetmon_desktop_test
@@ -278,6 +278,10 @@ install(FILES
   RENAME "wlmaker.png")
 
 install(FILES
+  "wlmaclock-64x64.png"
+  DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps"
+  RENAME "wlmaclock.png")
+install(FILES
   "wlmaker-64x64.png"
   DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps"
   RENAME "wlmaker.png")
@@ -285,35 +289,6 @@ install(FILES
   "wlmbattery-64x64.png"
   DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps"
   RENAME "wlmbattery.png")
-install(FILES
-  "wlmclock-64x64.png"
-  DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps"
-  RENAME "wlmclock.png")
-install(FILES
-  "wlmcpugraph-64x64.png"
-  DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps"
-  RENAME "wlmcpugraph.png")
-install(FILES
-  "wlmdock-64x64.png"
-  DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps"
-  RENAME "wlmdock.png")
-install(FILES
-  "wlmeyes-64x64.png"
-  DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps"
-  RENAME "wlmeyes.png")
-install(FILES
-  "wlmmemgraph-64x64.png"
-  DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps"
-  RENAME "wlmmemgraph.png")
-install(FILES
-  "wlmnetgraph-64x64.png"
-  DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps"
-  RENAME "wlmnetgraph.png")
-
-install(FILES
-  "wlmaclock-64x64.png"
-  DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps"
-  RENAME "wlmaclock.png")
 install(FILES
   "wlmbubble-64x64.png"
   DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps"
@@ -323,13 +298,37 @@ install(FILES
   DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps"
   RENAME "wlmchess.png")
 install(FILES
+  "wlmclock-64x64.png"
+  DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps"
+  RENAME "wlmclock.png")
+install(FILES
+  "wlmcpugraph-64x64.png"
+  DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps"
+  RENAME "wlmcpugraph.png")
+install(FILES
   "wlmcube-64x64.png"
   DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps"
   RENAME "wlmcube.png")
 install(FILES
+  "wlmdock-64x64.png"
+  DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps"
+  RENAME "wlmdock.png")
+install(FILES
+  "wlmeyes-64x64.png"
+  DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps"
+  RENAME "wlmeyes.png")
+install(FILES
   "wlmhdplop-64x64.png"
   DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps"
   RENAME "wlmhdplop.png")
+install(FILES
+  "wlmmemgraph-64x64.png"
+  DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps"
+  RENAME "wlmmemgraph.png")
+install(FILES
+  "wlmnetgraph-64x64.png"
+  DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps"
+  RENAME "wlmnetgraph.png")
 install(FILES
   "wlmnetmon-64x64.png"
   DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps"
