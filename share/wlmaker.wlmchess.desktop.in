@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=WLMChess
+GenericName="Wayland Maker chess dockapp"
+Comment="Play chess against the computer, in the dock"
+Exec=@CMAKE_INSTALL_PREFIX@/bin/wlmchess
+Type=Application
+Categories=Game;BoardGame;
+Keywords=chess;game;dockapp;wlmaker
+Icon=wlmchess

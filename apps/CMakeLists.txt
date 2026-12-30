@@ -48,13 +48,31 @@ if(iwyu_path_and_options)
     C_INCLUDE_WHAT_YOU_USE "${iwyu_path_and_options}")
 endif()
 
+add_library(wlm_dockapp STATIC wlm_dockapp.c wlm_sysstat.c)
+target_include_directories(wlm_dockapp PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+target_link_libraries(wlm_dockapp wlmclient_lib)
+if(iwyu_path_and_options)
+  set_target_properties(
+    wlm_dockapp PROPERTIES
+    C_INCLUDE_WHAT_YOU_USE "${iwyu_path_and_options}")
+endif()
+
 add_wlm_app(wlmclock wlmclient_lib primitives m)
 add_wlm_app(wlmeyes m wlmclient_lib)
 add_wlm_app(wlmcpugraph wlm_graph_shared wlmclient_lib primitives)
 add_wlm_app(wlmmemgraph wlm_graph_shared wlmclient_lib primitives)
 add_wlm_app(wlmnetgraph wlm_graph_shared wlmclient_lib primitives)
 add_wlm_app(wlmbattery libbase wlmclient_lib primitives)
+add_wlm_app(wlmaclock wlm_dockapp m)
+add_wlm_app(wlmbubble wlm_dockapp m)
+add_wlm_app(wlmchess wlm_dockapp m)
+add_wlm_app(wlmcube wlm_dockapp m)
+add_wlm_app(wlmhdplop wlm_dockapp m)
+add_wlm_app(wlmnetmon wlm_dockapp m)
+add_wlm_app(wlmtimemon wlm_dockapp m)
+add_wlm_app(wlmweather wlm_dockapp m)
 
 install(
   TARGETS wlmclock wlmeyes wlmcpugraph wlmmemgraph wlmnetgraph wlmbattery
+  wlmaclock wlmbubble wlmchess wlmcube wlmhdplop wlmnetmon wlmtimemon wlmweather
   DESTINATION "${CMAKE_INSTALL_BINDIR}")

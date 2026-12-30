@@ -83,6 +83,11 @@ struct wlmcl_client_events {
     struct wl_signal          keyboard_repeat_info;
     /** Indicates the outputs have changed. A bs_dllist_t of outputs. */
     struct bs_signal          outputs_changed;
+    /**
+     * A pointer button was pressed or released on one of the client's
+     * surfaces. Provides struct wlmcl_client_pointer_button_event *.
+     */
+    struct wl_signal          pointer_button;
 };
 
 /** Key event. */
@@ -90,6 +95,20 @@ struct wlmcl_client_key_event {
     /** The key. */
     xkb_keysym_t              keysym;
     /** Wheter it was pressed (true) or released. */
+    bool                      pressed;
+};
+
+/** Pointer button event. */
+struct wlmcl_client_pointer_button_event {
+    /** The surface that has pointer focus. */
+    struct wl_surface         *wl_surface_ptr;
+    /** Pointer X position, in surface-local coordinates. */
+    double                    x;
+    /** Pointer Y position, in surface-local coordinates. */
+    double                    y;
+    /** The button, as a linux/input-event-codes.h code (eg. BTN_LEFT). */
+    uint32_t                  button;
+    /** Whether it was pressed (true) or released. */
     bool                      pressed;
 };
 

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=WLMNetMon
+GenericName="Wayland Maker network monitor dockapp"
+Comment="Display network receive and transmit rates"
+Exec=@CMAKE_INSTALL_PREFIX@/bin/wlmnetmon
+Type=Application
+Categories=Network;Monitor;
+Keywords=network;monitoring;dockapp;wlmaker
+Icon=wlmnetmon

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=WLMCube
+GenericName="Wayland Maker rotating cube dockapp"
+Comment="Display CPU load as the speed of a rotating 3D object"
+Exec=@CMAKE_INSTALL_PREFIX@/bin/wlmcube
+Type=Application
+Categories=System;Monitor;
+Keywords=cpu;monitoring;3d;dockapp;wlmaker
+Icon=wlmcube
