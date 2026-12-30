@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=WLMHDPlop
+GenericName="Wayland Maker disk activity dockapp"
+Comment="Display disk read and write activity, drive temperature and swap activity"
+Exec=@CMAKE_INSTALL_PREFIX@/bin/wlmhdplop
+Type=Application
+Categories=System;Monitor;
+Keywords=disk;hdd;ssd;io;monitoring;dockapp;wlmaker
+Icon=wlmhdplop

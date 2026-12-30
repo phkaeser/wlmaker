@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=WLMBubble
+GenericName="Wayland Maker bubble system monitor dockapp"
+Comment="Display CPU load as bubbles and memory usage as water level"
+Exec=@CMAKE_INSTALL_PREFIX@/bin/wlmbubble
+Type=Application
+Categories=System;Monitor;
+Keywords=cpu;memory;swap;monitoring;dockapp;wlmaker
+Icon=wlmbubble

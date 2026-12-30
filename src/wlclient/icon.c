@@ -140,7 +140,9 @@ wlmcl_icon_t *wlmcl_icon_create(wlmcl_client_t *wlclient_ptr)
         icon_ptr);
     wl_surface_commit(icon_ptr->wl_surface_ptr);
 
-    if (NULL != wlmcl_client_attributes(wlclient_ptr)->input_observation_manager_ptr) {
+    // Position observation requires a pointer. The seat may not have one.
+    if (NULL != wlmcl_client_attributes(wlclient_ptr)->input_observation_manager_ptr &&
+        NULL != wlmcl_client_attributes(wlclient_ptr)->wl_pointer_ptr) {
         icon_ptr->input_position_observer_ptr =
             ext_input_observation_manager_v1_create_pointer_observer(
                 wlmcl_client_attributes(wlclient_ptr)->input_observation_manager_ptr,

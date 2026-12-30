@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=WLMTimeMon
+GenericName="Wayland Maker CPU time monitor dockapp"
+Comment="Display CPU time distribution as a pie chart"
+Exec=@CMAKE_INSTALL_PREFIX@/bin/wlmtimemon
+Type=Application
+Categories=System;Monitor;
+Keywords=cpu;monitoring;timemon;dockapp;wlmaker
+Icon=wlmtimemon

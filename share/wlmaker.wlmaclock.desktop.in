@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=WLMAClock
+GenericName="Wayland Maker analog clock dockapp"
+Comment="Display an analog clock with weekday and date"
+Exec=@CMAKE_INSTALL_PREFIX@/bin/wlmaclock
+Type=Application
+Categories=Utility;Clock;
+Keywords=clock;analog;dockapp;wlmaker
+Icon=wlmaclock

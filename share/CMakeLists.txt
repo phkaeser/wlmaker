@@ -52,6 +52,38 @@ configure_file(
   "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmnetgraph.desktop"
   @ONLY)
 configure_file(
+  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmaclock.desktop.in"
+  "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmaclock.desktop"
+  @ONLY)
+configure_file(
+  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmbubble.desktop.in"
+  "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmbubble.desktop"
+  @ONLY)
+configure_file(
+  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmchess.desktop.in"
+  "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmchess.desktop"
+  @ONLY)
+configure_file(
+  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmcube.desktop.in"
+  "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmcube.desktop"
+  @ONLY)
+configure_file(
+  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmhdplop.desktop.in"
+  "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmhdplop.desktop"
+  @ONLY)
+configure_file(
+  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmnetmon.desktop.in"
+  "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmnetmon.desktop"
+  @ONLY)
+configure_file(
+  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmtimemon.desktop.in"
+  "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmtimemon.desktop"
+  @ONLY)
+configure_file(
+  "${CMAKE_CURRENT_SOURCE_DIR}/wlmaker.wlmweather.desktop.in"
+  "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmweather.desktop"
+  @ONLY)
+configure_file(
   "${CMAKE_CURRENT_SOURCE_DIR}/wlmdock.desktop.in"
   "${CMAKE_CURRENT_BINARY_DIR}/wlmdock.desktop"
   @ONLY)
@@ -64,6 +96,14 @@ install(FILES
   "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmeyes.desktop"
   "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmmemgraph.desktop"
   "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmnetgraph.desktop"
+  "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmaclock.desktop"
+  "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmbubble.desktop"
+  "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmchess.desktop"
+  "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmcube.desktop"
+  "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmhdplop.desktop"
+  "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmnetmon.desktop"
+  "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmtimemon.desktop"
+  "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmweather.desktop"
   "${CMAKE_CURRENT_BINARY_DIR}/wlmdock.desktop"
   DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/applications")
 
@@ -130,6 +170,62 @@ if(DESKTOP_FILE_VALIDATOR)
   # We also want to report errors that are not "fatal" yet.
   set_property(
     TEST wlmeyes_desktop_test
+    PROPERTY FAIL_REGULAR_EXPRESSION " error: ")
+  add_test(
+    NAME wlmaclock_desktop_test
+    COMMAND "${DESKTOP_FILE_VALIDATOR}" "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmaclock.desktop")
+  # We also want to report errors that are not "fatal" yet.
+  set_property(
+    TEST wlmaclock_desktop_test
+    PROPERTY FAIL_REGULAR_EXPRESSION " error: ")
+  add_test(
+    NAME wlmbubble_desktop_test
+    COMMAND "${DESKTOP_FILE_VALIDATOR}" "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmbubble.desktop")
+  # We also want to report errors that are not "fatal" yet.
+  set_property(
+    TEST wlmbubble_desktop_test
+    PROPERTY FAIL_REGULAR_EXPRESSION " error: ")
+  add_test(
+    NAME wlmchess_desktop_test
+    COMMAND "${DESKTOP_FILE_VALIDATOR}" "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmchess.desktop")
+  # We also want to report errors that are not "fatal" yet.
+  set_property(
+    TEST wlmchess_desktop_test
+    PROPERTY FAIL_REGULAR_EXPRESSION " error: ")
+  add_test(
+    NAME wlmcube_desktop_test
+    COMMAND "${DESKTOP_FILE_VALIDATOR}" "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmcube.desktop")
+  # We also want to report errors that are not "fatal" yet.
+  set_property(
+    TEST wlmcube_desktop_test
+    PROPERTY FAIL_REGULAR_EXPRESSION " error: ")
+  add_test(
+    NAME wlmhdplop_desktop_test
+    COMMAND "${DESKTOP_FILE_VALIDATOR}" "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmhdplop.desktop")
+  # We also want to report errors that are not "fatal" yet.
+  set_property(
+    TEST wlmhdplop_desktop_test
+    PROPERTY FAIL_REGULAR_EXPRESSION " error: ")
+  add_test(
+    NAME wlmnetmon_desktop_test
+    COMMAND "${DESKTOP_FILE_VALIDATOR}" "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmnetmon.desktop")
+  # We also want to report errors that are not "fatal" yet.
+  set_property(
+    TEST wlmnetmon_desktop_test
+    PROPERTY FAIL_REGULAR_EXPRESSION " error: ")
+  add_test(
+    NAME wlmtimemon_desktop_test
+    COMMAND "${DESKTOP_FILE_VALIDATOR}" "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmtimemon.desktop")
+  # We also want to report errors that are not "fatal" yet.
+  set_property(
+    TEST wlmtimemon_desktop_test
+    PROPERTY FAIL_REGULAR_EXPRESSION " error: ")
+  add_test(
+    NAME wlmweather_desktop_test
+    COMMAND "${DESKTOP_FILE_VALIDATOR}" "${CMAKE_CURRENT_BINARY_DIR}/wlmaker.wlmweather.desktop")
+  # We also want to report errors that are not "fatal" yet.
+  set_property(
+    TEST wlmweather_desktop_test
     PROPERTY FAIL_REGULAR_EXPRESSION " error: ")
 else()
   message(STATUS "Skipping .desktop file validation -- `desktop-file-validate` not found")
@@ -213,6 +309,39 @@ install(FILES
   "wlmnetgraph-64x64.png"
   DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps"
   RENAME "wlmnetgraph.png")
+
+install(FILES
+  "wlmaclock-64x64.png"
+  DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps"
+  RENAME "wlmaclock.png")
+install(FILES
+  "wlmbubble-64x64.png"
+  DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps"
+  RENAME "wlmbubble.png")
+install(FILES
+  "wlmchess-64x64.png"
+  DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps"
+  RENAME "wlmchess.png")
+install(FILES
+  "wlmcube-64x64.png"
+  DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps"
+  RENAME "wlmcube.png")
+install(FILES
+  "wlmhdplop-64x64.png"
+  DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps"
+  RENAME "wlmhdplop.png")
+install(FILES
+  "wlmnetmon-64x64.png"
+  DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps"
+  RENAME "wlmnetmon.png")
+install(FILES
+  "wlmtimemon-64x64.png"
+  DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps"
+  RENAME "wlmtimemon.png")
+install(FILES
+  "wlmweather-64x64.png"
+  DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps"
+  RENAME "wlmweather.png")
 
 install(FILES
   "wlmaker/icons/chrome-56x56.png"

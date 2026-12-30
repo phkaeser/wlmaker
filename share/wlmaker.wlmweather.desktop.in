@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=WLMWeather
+GenericName="Wayland Maker weather dockapp"
+Comment="Display current weather conditions from METAR reports"
+Exec=@CMAKE_INSTALL_PREFIX@/bin/wlmweather
+Type=Application
+Categories=Utility;
+Keywords=weather;metar;dockapp;wlmaker
+Icon=wlmweather

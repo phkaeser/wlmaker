@@ -89,6 +89,13 @@ struct _wlmcl_client_t {
     /** Keyboard state, if & when the seat has the capability. */
     struct wl_keyboard        *wl_keyboard_ptr;
 
+    /** The surface that currently has pointer focus, or NULL. */
+    struct wl_surface         *pointer_wl_surface_ptr;
+    /** Most recent pointer X position, surface-local. */
+    double                    pointer_x;
+    /** Most recent pointer Y position, surface-local. */
+    double                    pointer_y;
+
     /** List of registered timers. TODO(kaeser@gubbe.ch): Replace with HEAP. */
     bs_dllist_t               timers;
 
@@ -344,6 +351,7 @@ wlmcl_client_t *wlmcl_client_create(const char *app_id_ptr)
     wl_signal_init(&wlclient_ptr->events.key);
     wl_signal_init(&wlclient_ptr->events.keymap);
     wl_signal_init(&wlclient_ptr->events.keyboard_repeat_info);
+    wl_signal_init(&wlclient_ptr->events.pointer_button);
 
     if (NULL != app_id_ptr) {
         wlclient_ptr->attributes.app_id_ptr = logged_strdup(app_id_ptr);
@@ -982,11 +990,15 @@ void wlmcl_client_pointer_handle_enter(
     void *data_ptr,
     struct wl_pointer *wl_pointer,
     uint32_t serial,
-    __UNUSED__ struct wl_surface *surface,
-    __UNUSED__ wl_fixed_t surface_x,
-    __UNUSED__ wl_fixed_t surface_y)
+    struct wl_surface *surface,
+    wl_fixed_t surface_x,
+    wl_fixed_t surface_y)
 {
     wlmcl_client_t *client_ptr = data_ptr;
+    client_ptr->pointer_wl_surface_ptr = surface;
+    client_ptr->pointer_x = wl_fixed_to_double(surface_x);
+    client_ptr->pointer_y = wl_fixed_to_double(surface_y);
+
     if (NULL == client_ptr->attributes.cursor_shape_manager_ptr) return;
 
     struct wp_cursor_shape_device_v1 *shape_device_ptr =
@@ -1005,37 +1017,50 @@ void wlmcl_client_pointer_handle_enter(
 /* ------------------------------------------------------------------------- */
 /** Called when the client looses pointer focus. */
 void wlmcl_client_pointer_handle_leave(
-    __UNUSED__ void *data,
+    void *data,
     __UNUSED__ struct wl_pointer *wl_pointer,
     __UNUSED__ uint32_t serial,
     __UNUSED__ struct wl_surface *surface)
 {
-    /* Currently nothing done. */
+    wlmcl_client_t *client_ptr = data;
+    client_ptr->pointer_wl_surface_ptr = NULL;
 }
 
 /* ------------------------------------------------------------------------- */
 /** Called upon pointer motion. */
 void wlmcl_client_pointer_handle_motion(
-    __UNUSED__ void *data,
+    void *data,
     __UNUSED__ struct wl_pointer *wl_pointer,
     __UNUSED__ uint32_t time,
-    __UNUSED__ wl_fixed_t surface_x,
-    __UNUSED__ wl_fixed_t surface_y)
+    wl_fixed_t surface_x,
+    wl_fixed_t surface_y)
 {
-    /* Currently nothing done. */
+    wlmcl_client_t *client_ptr = data;
+    client_ptr->pointer_x = wl_fixed_to_double(surface_x);
+    client_ptr->pointer_y = wl_fixed_to_double(surface_y);
 }
 
 /* ------------------------------------------------------------------------- */
 /** Called upon pointer button events. */
 void wlmcl_client_pointer_handle_button(
-    __UNUSED__ void *data,
+    void *data,
     __UNUSED__ struct wl_pointer *wl_pointer,
     __UNUSED__ uint32_t serial,
     __UNUSED__ uint32_t time,
-    __UNUSED__ uint32_t button,
-    __UNUSED__ uint32_t state)
+    uint32_t button,
+    uint32_t state)
 {
-    /* Currently nothing done. */
+    wlmcl_client_t *client_ptr = data;
+    if (NULL == client_ptr->pointer_wl_surface_ptr) return;
+
+    struct wlmcl_client_pointer_button_event event = {
+        .wl_surface_ptr = client_ptr->pointer_wl_surface_ptr,
+        .x = client_ptr->pointer_x,
+        .y = client_ptr->pointer_y,
+        .button = button,
+        .pressed = (WL_POINTER_BUTTON_STATE_PRESSED == state),
+    };
+    wl_signal_emit(&client_ptr->events.pointer_button, &event);
 }
 
 /* ------------------------------------------------------------------------- */
