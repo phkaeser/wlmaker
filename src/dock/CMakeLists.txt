@@ -36,7 +36,6 @@ target_sources(
   launcher.c
   container_surface.c
   subcompositor.c
-  tilebox.c
   toplevel.c)
 target_include_directories(
   wlmdock_lib

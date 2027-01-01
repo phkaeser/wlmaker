@@ -55,9 +55,8 @@
 #include "wlclient/layer_shell.h"
 #include "wlclient/wlclient.h"
 
+#include "dock/jetty.h"
 #include "dock/launcher.h"
-#include "dock/subcompositor.h"
-#include "dock/tilebox.h"
 #include "dock/toplevel.h"
 
 // TODO(kaeser@gubbe.ch): Move into a shared directory.
@@ -80,8 +79,6 @@ typedef struct {
 
     /** Local Wayland server display. */
     struct wl_display         *local_display_ptr;
-    /** The subcompositor. */
-    wlmdock_subcompositor_t   *subcompositor_ptr;
 
     /** Local wlroots backend. */
     struct wlr_backend        *wlr_backend_ptr;
@@ -89,8 +86,9 @@ typedef struct {
     struct wlr_renderer       *wlr_renderer_ptr;
     /** Local allocator. */
     struct wlr_allocator      *wlr_allocator_ptr;
-    /** Box holding the tiles. */
-    wlmdock_tilebox_t         *tilebox_ptr;
+
+    /** The jetty holding the docked launchers and apps. */
+    struct wlmdock_jetty      *jetty_ptr;
 
     /** Monitoring for subprocesses. */
     wlm_util_subprocess_monitor_t *subprocess_monitor_ptr;
@@ -111,7 +109,7 @@ static wlmdock_t *_wlmdock_create(
     const wlmtk_dock_positioning_t positioning,
     wlmaker_config_style_t *style_ptr);
 static void _wlmdock_destroy(wlmdock_t *dock_ptr);
-static int handle_client_signal(int fd, uint32_t mask, void *data_ptr);
+static int _wlmdock_handle_signal(int fd, uint32_t mask, void *data_ptr);
 static bool _wlmdock_decode_launchers(
     bspl_object_t *object_ptr,
     const union bspl_desc_value *desc_value_ptr,
@@ -278,8 +276,8 @@ int main(int argc, const char **argv)
             dock_ptr->subprocess_monitor_ptr,
             files_ptr);
         if (NULL == launcher_ptr) return EXIT_FAILURE;
-        wlmdock_tilebox_add_tile(
-            dock_ptr->tilebox_ptr,
+        wlmdock_jetty_add_tile(
+            dock_ptr->jetty_ptr,
             wlmdock_launcher_tile(launcher_ptr));
     }
     if (state.launchers_array_ptr) bspl_array_unref(state.launchers_array_ptr);
@@ -347,10 +345,25 @@ wlmdock_t *_wlmdock_create(
         return NULL;
     }
 
-    // 3. Setup local Wayland server display and event loops.
+    // Setup local Wayland server display and event loops.
     dock_ptr->local_display_ptr = wl_display_create();
     if (NULL == dock_ptr->local_display_ptr) {
         bs_log(BS_ERROR, "Failed to create local server wl_display.");
+        _wlmdock_destroy(dock_ptr);
+        return NULL;
+    }
+
+    // Monitor the client's signal_fd for signals (like SIGINT).
+    struct wl_event_loop *event_loop_ptr = wl_display_get_event_loop(
+        dock_ptr->local_display_ptr);
+    dock_ptr->client_signal_event_source_ptr = wl_event_loop_add_fd(
+        event_loop_ptr,
+        wlmcl_client_signal_fd(dock_ptr->client_ptr),
+        WL_EVENT_READABLE,
+        _wlmdock_handle_signal,
+        dock_ptr);
+    if (NULL == dock_ptr->client_signal_event_source_ptr) {
+        bs_log(BS_ERROR, "Failed to register client signal fd to event loop.");
         _wlmdock_destroy(dock_ptr);
         return NULL;
     }
@@ -361,22 +374,6 @@ wlmdock_t *_wlmdock_create(
         dock_ptr->remote_display_ptr);
     if (NULL == dock_ptr->wlr_backend_ptr) {
         bs_log(BS_ERROR, "Failed to create nested Wayland backend.");
-        _wlmdock_destroy(dock_ptr);
-        return NULL;
-    }
-
-    // 5. Setup dock contents.
-    wlmtk_box_orientation_t orientation = WLMTK_BOX_VERTICAL;
-    if (positioning.edge == WLR_EDGE_TOP ||
-        positioning.edge == WLR_EDGE_BOTTOM) {
-        orientation = WLMTK_BOX_HORIZONTAL;
-    }
-    dock_ptr->tilebox_ptr = wlmdock_tilebox_create(
-        orientation,
-        (positioning.anchor == WLR_EDGE_BOTTOM ||
-         positioning.anchor == WLR_EDGE_RIGHT),
-        &style_ptr->dock);
-    if (NULL == dock_ptr->tilebox_ptr) {
         _wlmdock_destroy(dock_ptr);
         return NULL;
     }
@@ -408,37 +405,18 @@ wlmdock_t *_wlmdock_create(
         return NULL;
     }
 
-    dock_ptr->subcompositor_ptr = wlmdock_subcompositor_create(
+    // Launch the jetty.
+    dock_ptr->jetty_ptr = wlmdock_jetty_create(
         dock_ptr->local_display_ptr,
         dock_ptr->wlr_backend_ptr,
+        dock_ptr->wlr_allocator_ptr,
+        dock_ptr->wlr_renderer_ptr,
         dock_ptr->client_ptr,
         dock_ptr->layer_shell_ptr,
-        // TODO(kaeser@gubbe.ch): Find a way to not provide a cursor style,
-        // when using the cursor shape extension.
+        &style_ptr->dock,
         &style_ptr->cursor,
-        wlmdock_tilebox_container(dock_ptr->tilebox_ptr),
         &positioning);
-    if (NULL == dock_ptr->subcompositor_ptr) {
-        _wlmdock_destroy(dock_ptr);
-        return NULL;
-    }
-    wlmdock_subcompositor_prepare(
-        dock_ptr->subcompositor_ptr,
-        dock_ptr->wlr_backend_ptr,
-        dock_ptr->wlr_allocator_ptr,
-        dock_ptr->wlr_renderer_ptr);
-
-    // 9. Monitor the client's signal_fd for signals (like SIGINT).
-    struct wl_event_loop *event_loop_ptr = wl_display_get_event_loop(
-        dock_ptr->local_display_ptr);
-    dock_ptr->client_signal_event_source_ptr = wl_event_loop_add_fd(
-        event_loop_ptr,
-        wlmcl_client_signal_fd(dock_ptr->client_ptr),
-        WL_EVENT_READABLE,
-        handle_client_signal,
-        dock_ptr);
-    if (NULL == dock_ptr->client_signal_event_source_ptr) {
-        bs_log(BS_ERROR, "Failed to register client signal fd to event loop.");
+    if (NULL == dock_ptr->jetty_ptr) {
         _wlmdock_destroy(dock_ptr);
         return NULL;
     }
@@ -474,26 +452,24 @@ void _wlmdock_destroy(wlmdock_t *dock_ptr)
         dock_ptr->subprocess_monitor_ptr = NULL;
     }
 
-    if (NULL != dock_ptr->client_signal_event_source_ptr) {
-        wl_event_source_remove(dock_ptr->client_signal_event_source_ptr);
-        dock_ptr->client_signal_event_source_ptr = NULL;
+    if (NULL != dock_ptr->jetty_ptr) {
+        wlmdock_jetty_destroy(dock_ptr->jetty_ptr);
+        dock_ptr->jetty_ptr = NULL;
     }
 
-    if (NULL != dock_ptr->subcompositor_ptr) {
-        wlmdock_subcompositor_destroy(dock_ptr->subcompositor_ptr);
-        dock_ptr->subcompositor_ptr = NULL;
-    }
     if (NULL != dock_ptr->wlr_renderer_ptr) {
         wlr_renderer_destroy(dock_ptr->wlr_renderer_ptr);
         dock_ptr->wlr_renderer_ptr = NULL;
     }
+
     if (NULL != dock_ptr->wlr_allocator_ptr) {
         wlr_allocator_destroy(dock_ptr->wlr_allocator_ptr);
         dock_ptr->wlr_allocator_ptr = NULL;
     }
-    if (NULL != dock_ptr->tilebox_ptr) {
-        wlmdock_tilebox_destroy(dock_ptr->tilebox_ptr);
-        dock_ptr->tilebox_ptr = NULL;
+
+    if (NULL != dock_ptr->client_signal_event_source_ptr) {
+        wl_event_source_remove(dock_ptr->client_signal_event_source_ptr);
+        dock_ptr->client_signal_event_source_ptr = NULL;
     }
 
     if (NULL != dock_ptr->local_display_ptr) {
@@ -533,8 +509,8 @@ bool _wlmdock_decode_launchers(
 }
 
 /* ------------------------------------------------------------------------- */
-/** Handles client's signal fd events. */
-int handle_client_signal(int fd, uint32_t mask, void *data_ptr)
+/** Handles signals, as obtained from the client's signal fd. */
+int _wlmdock_handle_signal(int fd, uint32_t mask, void *data_ptr)
 {
     wlmdock_t *dock_ptr = data_ptr;
     struct signalfd_siginfo siginfo;
@@ -542,7 +518,7 @@ int handle_client_signal(int fd, uint32_t mask, void *data_ptr)
     if (mask & WL_EVENT_READABLE) {
         ssize_t rd = read(fd, &siginfo, sizeof(siginfo));
         if (rd == sizeof(siginfo)) {
-            bs_log(BS_INFO, "wlmdock: Signal %d caught, exiting loop.",
+            bs_log(BS_INFO, "wlmdock: Signal %d caught, exiting.",
                    siginfo.ssi_signo);
             wl_display_terminate(dock_ptr->local_display_ptr);
         }
